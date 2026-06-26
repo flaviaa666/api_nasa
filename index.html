@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>NASA</title>
+    <style>
+        body {
+            font-family: Cambria;
+            text-align: center;
+            background-color: #490235;
+            color: white;
+            padding: 20px;
+        }
+        img {
+            max-width: 80%;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .card {
+            max-width: 800px;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>NASA - Imagem do dia</h1>
+
+    <div class="card">
+        <h2 id="titulo">Carregando...</h2>
+        <p id="data"></p>
+        <img id="imagem" src="" alt="">
+        <p id="descricao"></p>
+    </div>
+
+    <script>
+        fetch('https://api.nasa.gov/planetary/apod?api_key=tbMdX8uYLVDlD2hv5KGxSmUPrSxDvplOcVuLirK3')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('titulo').innerText = data.title;
+                document.getElementById('data').innerText = "Data: " + data.date;
+                document.getElementById('imagem').src = data.url;
+                document.getElementById('descricao').innerText = data.explanation;
+            })
+            .catch(error => {
+                console.log('Erro:', error);
+            });
+    </script>
+
+</body>
+</html>
